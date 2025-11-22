@@ -1,0 +1,15 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Κατεβαζουμε ολες τις απαραιτητες βιβλιοθηκες
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy api
+COPY app.py .
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

@@ -1,0 +1,37 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - flask
+    volumes:
+      - ./static:/usr/share/nginx/html:ro
+
+  flask:
+    container_name: flask
+    build:
+      context: .
+      dockerfile: Dockerfile.flask
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/bookshop
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+    volumes:
+      - ./app.py:/app/app.py:ro
+
+  mongo:
+    image: mongo:5.0
+    environment:
+      - MONGO_INITDB_DATABASE=bookshop
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
+
+volumes:
+  mongodb_data:

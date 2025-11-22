@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookshop Προϊόντα</title>
+    <!--icon-->
+    <link rel="icon" href="assets/book.ico" type="image/x-icon">   
+   <!--css file-->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<header>
+    <img src="assets/logo.png" alt="Το λογότυπο του Bookshop" width="100">
+    <nav>
+        <a href="homepage.html">Αρχική</a>
+        <a href="products.html">Προϊόντα</a>
+    </nav> 
+</header>
+
+<!--search bar-->   
+<section class="search-bar">
+    <input type="text" id="search-input" placeholder="Αναζήτηση προϊόντων. . .">
+    <button id="search-button">Αναζήτηση</button>
+</section>
+
+<!--results-->
+<section id="search-results" style="display: none;">
+    <h2>Αποτελέσματα Αναζήτησης</h2>
+    <div id="results-container" class="product-list"></div>
+</section>
+
+<!--Σε αυτό το κομμάτι βρίσκεται η λίστα με τα αποτελέσματα αναζήτησης (εμφανίζεται δεν γίνεται αναζήτηση)-->
+<section class="product-list" id="product-list">
+</section>
+
+<!--load js-->
+<script src="products.js"></script>
+<!--ΟΜΑΔΑ-->
+<footer>
+    Ιωάννης Μαρέδης, Αλέξανδρος Δολγήρας, Αστέριος Παϊπάτης, Νίκος Γκάλιος
+</footer>
